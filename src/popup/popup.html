@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMDb Ratings for Netflix</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">★</span>
+        <div>
+          <h1 class="brand-title">IMDb for Netflix</h1>
+          <p class="brand-sub">Ratings &amp; filter overlay</p>
+        </div>
+      </div>
+
+      <label class="switch" title="Enable or disable ratings on Netflix">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card status-card" aria-live="polite">
+      <div class="status-row">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Checking source…</span>
+      </div>
+      <div class="status-meta" id="statusMeta" hidden>
+        <span id="cooldownText"></span>
+        <button type="button" class="link-btn" id="retryOmdbBtn">Retry OMDb now</button>
+      </div>
+    </section>
+
+    <section class="card filter-card">
+      <div class="section-header">
+        <label class="label" for="minRatingSlider">Minimum Rating Filter</label>
+        <span class="filter-value" id="minRatingValue">Off</span>
+      </div>
+
+      <input
+        type="range"
+        id="minRatingSlider"
+        class="rating-slider"
+        min="0"
+        max="9"
+        step="0.5"
+        value="0"
+        aria-label="Minimum IMDb rating filter"
+      />
+
+      <div class="preset-row" id="presetRow">
+        <button type="button" class="preset-btn" data-rating="0">Off</button>
+        <button type="button" class="preset-btn" data-rating="6.5">6.5+</button>
+        <button type="button" class="preset-btn" data-rating="7">7.0+</button>
+        <button type="button" class="preset-btn" data-rating="7.5">7.5+</button>
+        <button type="button" class="preset-btn" data-rating="8">8.0+</button>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="dimUnratedToggle" />
+        <span>Also dim unrated titles</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <label class="label" for="apiKeyInput">OMDb API Key</label>
+        <a
+          class="help-link"
+          href="https://www.omdbapi.com/apikey.aspx"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Get free key ↗</a>
+      </div>
+
+      <div class="input-row">
+        <input
+          type="password"
+          id="apiKeyInput"
+          placeholder="Optional — falls back to direct IMDb"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="icon-btn" id="toggleRevealBtn" title="Show or hide key">Show</button>
+      </div>
+
+      <div class="button-row">
+        <button type="button" class="btn btn-primary" id="saveKeyBtn">Save</button>
+        <button type="button" class="btn btn-secondary" id="testKeyBtn">Test Key</button>
+      </div>
+
+      <p class="feedback" id="keyFeedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card cache-card">
+      <div class="cache-info">
+        <span class="label">Local Cache</span>
+        <span class="cache-count" id="cacheCount">0 titles cached</span>
+      </div>
+      <button type="button" class="btn btn-ghost" id="clearCacheBtn">Clear Cache</button>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

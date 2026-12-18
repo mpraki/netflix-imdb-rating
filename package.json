@@ -1,0 +1,11 @@
+{
+  "name": "netflix-imdb-rating",
+  "version": "1.0.0",
+  "description": "Chrome extension showing IMDb ratings on Netflix thumbnails with OMDb primary and direct IMDb fallback.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "node scripts/package.mjs"
+  }
+}
